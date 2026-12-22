@@ -1,12 +1,13 @@
-# Daily ping so the free Supabase project never pauses (it pauses after ~7 days without activity).
+# Ping every 6 hours so the free Supabase project never pauses (it pauses after ~7 days without activity).
 # Lives in the site repo as .github/workflows/keep-alive.yml. Uses only the public publishable key.
 # It writes (keep_alive() in tools/db/0010_keep_alive.sql): on 2026-11-08 the project paused even though this
 # workflow had been reading a row twice a week, so reads don't count as activity.
+# It paused again on 2026-12-04/05 with one write a day, hence every 6 hours.
 name: Keep the Pokédex awake
 
 on:
   schedule:
-    - cron: '17 3 * * *'   # every day, 03:17 UTC
+    - cron: '17 */6 * * *'   # every 6 hours (00:17, 06:17, 12:17, 18:17 UTC)
   workflow_dispatch:
 
 jobs:
